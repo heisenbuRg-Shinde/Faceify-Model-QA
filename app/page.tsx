@@ -73,7 +73,7 @@ export default function DashboardPage() {
           <CardTitle>Recent Test Runs</CardTitle>
           <CardDescription>Latest automated QA evaluations across all models</CardDescription>
           <CardAction>
-            <Button variant="ghost" size="sm" render={<Link href="/test-runs" />}>
+            <Button variant="ghost" size="sm" nativeButton={false} render={<Link href="/test-runs" />}>
               View all
               <ArrowRightIcon data-icon="inline-end" />
             </Button>

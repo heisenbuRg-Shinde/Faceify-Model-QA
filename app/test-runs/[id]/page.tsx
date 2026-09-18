@@ -22,6 +22,7 @@ export default async function TestRunDetailPage({ params }: { params: Promise<{ 
         <Button
           variant="ghost"
           size="icon"
+          nativeButton={false}
           render={<Link href="/test-runs" aria-label="Back to test runs" />}
         >
           <ArrowLeftIcon />
