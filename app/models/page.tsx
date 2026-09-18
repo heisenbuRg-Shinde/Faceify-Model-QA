@@ -1,17 +1,16 @@
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { ModelStatusBadge } from "@/components/status-badge"
+import { PageHeader } from "@/components/page-header"
 import { models, formatDate } from "@/lib/mock-data"
 
 export default function ModelsPage() {
   return (
     <div className="flex flex-1 flex-col gap-6">
-      <div>
-        <h2 className="text-lg font-semibold">Models</h2>
-        <p className="text-sm text-muted-foreground">
-          All AI model variants tracked across production, staging, and experimental pipelines
-        </p>
-      </div>
+      <PageHeader
+        title="Models"
+        description="All AI model variants tracked across production, staging, and experimental pipelines"
+      />
 
       <Card>
         <CardHeader>
@@ -44,7 +43,7 @@ export default function ModelsPage() {
                   <TableCell className="text-muted-foreground">{formatDate(model.lastTestDate)}</TableCell>
                   <TableCell>{model.modelSizeMb} MB</TableCell>
                   <TableCell>{model.latencyMs} ms</TableCell>
-                  <TableCell>{model.qualityScore}%</TableCell>
+                  <TableCell className="font-medium">{model.qualityScore}%</TableCell>
                 </TableRow>
               ))}
             </TableBody>
@@ -66,7 +65,7 @@ export default function ModelsPage() {
             </CardHeader>
             <CardContent className="flex flex-col gap-3">
               <p className="text-sm text-muted-foreground">{model.description}</p>
-              <div className="grid grid-cols-3 gap-2 border-t pt-3 text-center">
+              <div className="grid grid-cols-3 gap-2 border-t border-border/70 pt-3 text-center">
                 <div>
                   <p className="text-sm font-semibold tabular-nums">{model.qualityScore}%</p>
                   <p className="text-xs text-muted-foreground">Quality</p>

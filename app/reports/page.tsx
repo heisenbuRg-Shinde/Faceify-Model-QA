@@ -1,5 +1,6 @@
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card"
 import { PassFailBadge } from "@/components/status-badge"
+import { PageHeader } from "@/components/page-header"
 import { reports } from "@/lib/mock-data"
 import { cn } from "@/lib/utils"
 
@@ -13,7 +14,7 @@ function ChangeStat({ label, baseline, optimized, unit, lowerIsBetter }: { label
   const isImprovement = lowerIsBetter ? change < 0 : change > 0
 
   return (
-    <div className="flex flex-col gap-1 rounded-lg border p-3">
+    <div className="flex flex-col gap-1 rounded-md border border-border/70 bg-muted/20 p-3">
       <span className="text-xs text-muted-foreground">{label}</span>
       <div className="flex items-baseline gap-2">
         <span className="text-sm text-muted-foreground line-through">
@@ -36,10 +37,7 @@ function ChangeStat({ label, baseline, optimized, unit, lowerIsBetter }: { label
 export default function ReportsPage() {
   return (
     <div className="flex flex-1 flex-col gap-6">
-      <div>
-        <h2 className="text-lg font-semibold">Reports</h2>
-        <p className="text-sm text-muted-foreground">Baseline vs. optimized model comparison reports</p>
-      </div>
+      <PageHeader title="Reports" description="Baseline vs. optimized model comparison reports" />
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         {reports.map((report) => (

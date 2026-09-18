@@ -1,10 +1,11 @@
 import Link from "next/link"
 import { ArrowRightIcon, BoxesIcon, ListChecksIcon, FlaskConicalIcon, GaugeIcon } from "lucide-react"
 
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, CardAction } from "@/components/ui/card"
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardAction } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { PassFailBadge } from "@/components/status-badge"
+import { PageHeader } from "@/components/page-header"
 import { PerformanceTrendChart } from "@/components/charts/performance-trend-chart"
 import { QualityLatencyChart } from "@/components/charts/quality-latency-chart"
 import { kpis, testRuns, models, formatDate } from "@/lib/mock-data"
@@ -16,7 +17,9 @@ export default function DashboardPage() {
 
   return (
     <div className="flex flex-1 flex-col gap-6">
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <PageHeader title="Overview" description="Model quality, latency, and release readiness at a glance" />
+
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <SummaryCard
           title="Models Tracked"
           value={models.length.toString()}
@@ -135,19 +138,19 @@ function SummaryCard({
 }) {
   return (
     <Link href={href}>
-      <Card className="transition-colors hover:bg-accent/40">
+      <Card size="sm" className="transition-colors hover:border-primary/30 hover:bg-accent/40">
         <CardHeader>
           <CardDescription>{title}</CardDescription>
-          <CardTitle className="text-2xl font-semibold tabular-nums">{value}</CardTitle>
+          <CardTitle className="text-xl font-semibold tabular-nums">{value}</CardTitle>
           <CardAction>
-            <div className="flex size-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
-              <Icon className="size-4" />
+            <div className="flex size-7 items-center justify-center rounded-md bg-primary/10 text-primary">
+              <Icon className="size-3.5" />
             </div>
           </CardAction>
         </CardHeader>
-        <CardFooter>
+        <CardContent>
           <p className="text-xs text-muted-foreground">{detail}</p>
-        </CardFooter>
+        </CardContent>
       </Card>
     </Link>
   )

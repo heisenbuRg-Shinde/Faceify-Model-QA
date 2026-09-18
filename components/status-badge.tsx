@@ -9,17 +9,17 @@ const passFailConfig: Record<
   pass: {
     label: "Pass",
     icon: CheckCircle2Icon,
-    className: "bg-success/10 text-success border-success/20",
+    className: "border-success/30 bg-success/12 text-success",
   },
   warning: {
     label: "Warning",
     icon: AlertTriangleIcon,
-    className: "bg-warning/10 text-warning border-warning/20",
+    className: "border-warning/35 bg-warning/12 text-warning",
   },
   fail: {
     label: "Fail",
     icon: XCircleIcon,
-    className: "bg-destructive/10 text-destructive border-destructive/20",
+    className: "border-destructive/30 bg-destructive/12 text-destructive",
   },
 }
 
@@ -29,7 +29,7 @@ export function PassFailBadge({ status, className }: { status: PassFail; classNa
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-xs font-medium",
+        "inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-[11px] font-semibold tracking-wide uppercase",
         config.className,
         className,
       )}
@@ -41,10 +41,10 @@ export function PassFailBadge({ status, className }: { status: PassFail; classNa
 }
 
 const modelStatusConfig: Record<ModelStatus, { label: string; className: string }> = {
-  production: { label: "Production", className: "bg-success/10 text-success border-success/20" },
-  staging: { label: "Staging", className: "bg-warning/10 text-warning border-warning/20" },
-  experimental: { label: "Experimental", className: "bg-primary/10 text-primary border-primary/20" },
-  archived: { label: "Archived", className: "bg-muted text-muted-foreground border-border" },
+  production: { label: "Production", className: "border-success/30 bg-success/12 text-success" },
+  staging: { label: "Staging", className: "border-warning/35 bg-warning/12 text-warning" },
+  experimental: { label: "Experimental", className: "border-primary/30 bg-primary/10 text-primary" },
+  archived: { label: "Archived", className: "border-border bg-muted text-muted-foreground" },
 }
 
 export function ModelStatusBadge({ status, className }: { status: ModelStatus; className?: string }) {
@@ -52,7 +52,7 @@ export function ModelStatusBadge({ status, className }: { status: ModelStatus; c
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium",
+        "inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-semibold tracking-wide uppercase",
         config.className,
         className,
       )}

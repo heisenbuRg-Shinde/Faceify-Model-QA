@@ -4,14 +4,12 @@ import { Input } from "@/components/ui/input"
 import { Switch } from "@/components/ui/switch"
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Button } from "@/components/ui/button"
+import { PageHeader } from "@/components/page-header"
 
 export default function SettingsPage() {
   return (
     <div className="flex flex-1 flex-col gap-6">
-      <div>
-        <h2 className="text-lg font-semibold">Settings</h2>
-        <p className="text-sm text-muted-foreground">Workspace preferences for the QA evaluation platform</p>
-      </div>
+      <PageHeader title="Settings" description="Workspace preferences for the QA evaluation platform" />
 
       <Card>
         <CardHeader>

@@ -3,15 +3,16 @@ import Link from "next/link"
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { PassFailBadge } from "@/components/status-badge"
+import { PageHeader } from "@/components/page-header"
 import { testRuns, formatDate } from "@/lib/mock-data"
 
 export default function TestRunsPage() {
   return (
     <div className="flex flex-1 flex-col gap-6">
-      <div>
-        <h2 className="text-lg font-semibold">Test Runs</h2>
-        <p className="text-sm text-muted-foreground">Automated QA evaluation runs across all model versions and datasets</p>
-      </div>
+      <PageHeader
+        title="Test Runs"
+        description="Automated QA evaluation runs across all model versions and datasets"
+      />
 
       <Card>
         <CardHeader>
@@ -46,7 +47,7 @@ export default function TestRunsPage() {
                   <TableCell className="text-muted-foreground">{run.dataset}</TableCell>
                   <TableCell className="text-muted-foreground">{formatDate(run.date)}</TableCell>
                   <TableCell className="text-muted-foreground">{run.durationMin} min</TableCell>
-                  <TableCell>{run.quality}%</TableCell>
+                  <TableCell className="font-medium">{run.quality}%</TableCell>
                   <TableCell>{run.latencyMs} ms</TableCell>
                   <TableCell>
                     <PassFailBadge status={run.status} />

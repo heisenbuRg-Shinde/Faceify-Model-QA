@@ -28,7 +28,7 @@ export default async function TestRunDetailPage({ params }: { params: Promise<{ 
           <ArrowLeftIcon />
         </Button>
         <div>
-          <h2 className="text-lg font-semibold">{run.id}</h2>
+          <h2 className="text-xl font-semibold tracking-tight">{run.id}</h2>
           <p className="text-sm text-muted-foreground">
             {run.model} {run.version} &middot; {run.dataset} &middot; {formatDate(run.date)}
           </p>
@@ -36,7 +36,7 @@ export default async function TestRunDetailPage({ params }: { params: Promise<{ 
         <PassFailBadge status={run.status} className="ml-auto" />
       </div>
 
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <MetricCard label="Quality Score" value={`${run.quality}%`} />
         <MetricCard label="Latency" value={`${run.latencyMs} ms`} />
         <MetricCard label="Duration" value={`${run.durationMin} min`} />
@@ -54,9 +54,9 @@ export default async function TestRunDetailPage({ params }: { params: Promise<{ 
           <CardDescription>Detailed metrics captured for this run</CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {run.metrics.map((metric) => (
-              <div key={metric.name} className="rounded-lg border p-3">
+              <div key={metric.name} className="rounded-md border border-border/70 bg-muted/20 p-3">
                 <p className="text-xs text-muted-foreground">{metric.name}</p>
                 <p className="mt-1 text-lg font-semibold tabular-nums">{metric.value}</p>
               </div>
@@ -70,10 +70,10 @@ export default async function TestRunDetailPage({ params }: { params: Promise<{ 
 
 function MetricCard({ label, value }: { label: string; value: string }) {
   return (
-    <Card>
+    <Card size="sm">
       <CardHeader>
         <CardDescription>{label}</CardDescription>
-        <CardTitle className="text-xl font-semibold tabular-nums">{value}</CardTitle>
+        <CardTitle className="text-lg font-semibold tabular-nums">{value}</CardTitle>
       </CardHeader>
     </Card>
   )

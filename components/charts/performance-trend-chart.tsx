@@ -12,7 +12,7 @@ const chartConfig: ChartConfig = {
   },
   latency: {
     label: "Latency (ms)",
-    color: "var(--chart-2)",
+    color: "var(--chart-5)",
   },
 }
 
@@ -22,15 +22,11 @@ export function PerformanceTrendChart() {
       <AreaChart data={performanceTrend} margin={{ left: -16, right: 8, top: 8 }}>
         <defs>
           <linearGradient id="fillQuality" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="5%" stopColor="var(--color-quality)" stopOpacity={0.35} />
-            <stop offset="95%" stopColor="var(--color-quality)" stopOpacity={0.02} />
-          </linearGradient>
-          <linearGradient id="fillLatency" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="5%" stopColor="var(--color-latency)" stopOpacity={0.3} />
-            <stop offset="95%" stopColor="var(--color-latency)" stopOpacity={0.02} />
+            <stop offset="5%" stopColor="var(--color-quality)" stopOpacity={0.18} />
+            <stop offset="95%" stopColor="var(--color-quality)" stopOpacity={0} />
           </linearGradient>
         </defs>
-        <CartesianGrid vertical={false} strokeDasharray="3 3" />
+        <CartesianGrid vertical={false} strokeDasharray="3 3" stroke="var(--border)" />
         <XAxis dataKey="date" tickLine={false} axisLine={false} tickMargin={8} fontSize={12} />
         <YAxis yAxisId="left" tickLine={false} axisLine={false} tickMargin={8} fontSize={12} width={36} />
         <YAxis yAxisId="right" orientation="right" tickLine={false} axisLine={false} tickMargin={8} fontSize={12} width={36} />
@@ -47,9 +43,10 @@ export function PerformanceTrendChart() {
           yAxisId="right"
           dataKey="latency"
           type="monotone"
-          fill="url(#fillLatency)"
+          fill="none"
           stroke="var(--color-latency)"
-          strokeWidth={2}
+          strokeWidth={1.5}
+          strokeDasharray="4 3"
         />
       </AreaChart>
     </ChartContainer>

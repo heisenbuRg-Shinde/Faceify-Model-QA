@@ -1,17 +1,16 @@
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { PassFailBadge } from "@/components/status-badge"
+import { PageHeader } from "@/components/page-header"
 import { experiments } from "@/lib/mock-data"
 
 export default function ExperimentsPage() {
   return (
     <div className="flex flex-1 flex-col gap-6">
-      <div>
-        <h2 className="text-lg font-semibold">Experiments</h2>
-        <p className="text-sm text-muted-foreground">
-          Optimization experiments comparing techniques for reducing latency, memory, and model size
-        </p>
-      </div>
+      <PageHeader
+        title="Experiments"
+        description="Optimization experiments comparing techniques for reducing latency, memory, and model size"
+      />
 
       <Card>
         <CardHeader>
@@ -38,12 +37,12 @@ export default function ExperimentsPage() {
                 <TableRow key={exp.id}>
                   <TableCell className="font-medium">
                     {exp.id}
-                    <p className="font-normal text-muted-foreground">{exp.name}</p>
+                    <p className="text-xs font-normal text-muted-foreground">{exp.name}</p>
                   </TableCell>
                   <TableCell className="text-muted-foreground">{exp.model}</TableCell>
                   <TableCell className="text-muted-foreground">{exp.technique}</TableCell>
                   <TableCell className="text-muted-foreground">{exp.dataset}</TableCell>
-                  <TableCell>{exp.qualityResult}%</TableCell>
+                  <TableCell className="font-medium">{exp.qualityResult}%</TableCell>
                   <TableCell>{exp.latencyMs} ms</TableCell>
                   <TableCell>{exp.memoryMb} MB</TableCell>
                   <TableCell>{exp.modelSizeMb} MB</TableCell>

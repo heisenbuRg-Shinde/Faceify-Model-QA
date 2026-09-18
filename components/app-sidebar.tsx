@@ -32,7 +32,7 @@ export function AppSidebar() {
                 <ScanFaceIcon className="size-4.5" />
               </div>
               <div className="grid flex-1 text-left text-sm leading-tight">
-                <span className="truncate font-semibold">Facefiy</span>
+                <span className="truncate font-semibold tracking-tight">Facefiy</span>
                 <span className="truncate text-xs text-sidebar-foreground/60">Model QA</span>
               </div>
             </SidebarMenuButton>
