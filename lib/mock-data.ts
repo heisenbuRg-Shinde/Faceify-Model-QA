@@ -2,23 +2,23 @@
 // All values in this file are synthetic placeholders for UI demonstration.
 // None of this data represents real Facefiy models, patients, or test results.
 
-export type ModelStatus = "production" | "staging" | "archived" | "experimental"
-export type PassFail = "pass" | "fail" | "warning"
+import type { Model, QualityLatencyPoint } from "./types/model"
+import type { Kpi, TrendPoint } from "./types/kpi"
+import type { TestRun } from "./types/test-run"
+import type { Experiment } from "./types/experiment"
+import type { Report } from "./types/report"
 
-export interface ModelRecord {
-  id: string
-  name: string
-  version: string
-  status: ModelStatus
-  createdDate: string
-  lastTestDate: string
-  modelSizeMb: number
-  latencyMs: number
-  qualityScore: number
-  description: string
-}
+export type { Model, ModelStatus, PassFail, QualityLatencyPoint } from "./types/model"
+export type { Kpi, TrendPoint } from "./types/kpi"
+export type { TestRun } from "./types/test-run"
+export type { Experiment } from "./types/experiment"
+export type { Report } from "./types/report"
 
-export const models: ModelRecord[] = [
+export type ModelRecord = Model
+export type KpiRecord = Kpi
+export type ComparisonReport = Report
+
+export const models: Model[] = [
   {
     id: "mdl-001",
     name: "Acne Assessment",
@@ -119,19 +119,7 @@ export const models: ModelRecord[] = [
 
 export const activeModel = models[1]
 
-export interface KpiRecord {
-  id: string
-  name: string
-  description: string
-  currentValue: number
-  target: number
-  threshold: number
-  unit: string
-  status: PassFail
-  history: number[]
-}
-
-export const kpis: KpiRecord[] = [
+export const kpis: Kpi[] = [
   {
     id: "kpi-latency",
     name: "Latency",
@@ -199,20 +187,6 @@ export const kpis: KpiRecord[] = [
     history: [90.2, 91.8, 93.5, 94.7, 95.3, 95.9, 96.4],
   },
 ]
-
-export interface TestRun {
-  id: string
-  model: string
-  version: string
-  dataset: string
-  date: string
-  durationMin: number
-  quality: number
-  latencyMs: number
-  status: PassFail
-  notes: string
-  metrics: { name: string; value: string }[]
-}
 
 export const testRuns: TestRun[] = [
   {
@@ -361,19 +335,6 @@ export const testRuns: TestRun[] = [
   },
 ]
 
-export interface Experiment {
-  id: string
-  name: string
-  model: string
-  technique: string
-  dataset: string
-  qualityResult: number
-  latencyMs: number
-  memoryMb: number
-  modelSizeMb: number
-  status: PassFail
-}
-
 export const experiments: Experiment[] = [
   {
     id: "EXP-201",
@@ -449,13 +410,6 @@ export const experiments: Experiment[] = [
   },
 ]
 
-export interface TrendPoint {
-  date: string
-  latency: number
-  quality: number
-  errorRate: number
-}
-
 export const performanceTrend: TrendPoint[] = [
   { date: "Jun 01", latency: 340, quality: 89.1, errorRate: 4.2 },
   { date: "Jun 15", latency: 335, quality: 90.4, errorRate: 3.8 },
@@ -466,13 +420,6 @@ export const performanceTrend: TrendPoint[] = [
   { date: "Sep 01", latency: 298, quality: 93.8, errorRate: 2.1 },
 ]
 
-export interface QualityLatencyPoint {
-  model: string
-  quality: number
-  latency: number
-  sizeMb: number
-}
-
 export const qualityVsLatency: QualityLatencyPoint[] = models.map((m) => ({
   model: `${m.name} ${m.version}`,
   quality: m.qualityScore,
@@ -480,19 +427,7 @@ export const qualityVsLatency: QualityLatencyPoint[] = models.map((m) => ({
   sizeMb: m.modelSizeMb,
 }))
 
-export interface ComparisonReport {
-  id: string
-  title: string
-  baseline: { name: string; version: string }
-  optimized: { name: string; version: string }
-  quality: { baseline: number; optimized: number }
-  latency: { baseline: number; optimized: number }
-  memory: { baseline: number; optimized: number }
-  modelSize: { baseline: number; optimized: number }
-  overallStatus: PassFail
-}
-
-export const reports: ComparisonReport[] = [
+export const reports: Report[] = [
   {
     id: "RPT-01",
     title: "Acne Assessment: Baseline vs INT8 Prototype",
