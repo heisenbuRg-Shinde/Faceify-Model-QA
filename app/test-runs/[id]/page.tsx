@@ -6,15 +6,41 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/com
 import { Button } from "@/components/ui/button"
 import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert"
 import { PassFailBadge } from "@/components/status-badge"
-import { testRuns, formatDate } from "@/lib/mock-data"
+import { models, testRuns, formatDate } from "@/lib/mock-data"
+import { MockModelAdapter } from "@/lib/qa/mock-model-adapter"
+import { runQaEvaluation } from "@/lib/qa/qa-runner"
 
-export default async function TestRunDetailPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function TestRunDetailPage({
+  params,
+}: {
+  params: Promise<{ id: string }>
+}) {
   const { id } = await params
   const run = testRuns.find((r) => r.id === id)
 
   if (!run) {
     notFound()
   }
+
+  const model = models.find(
+    (entry) =>
+      entry.name === run.model &&
+      entry.version === run.version,
+  )
+
+  if (!model) {
+    notFound()
+  }
+
+  const qaResult = await runQaEvaluation(
+    {
+      modelId: model.id,
+      datasetName: run.dataset,
+      testRunId: run.id,
+    },
+    new MockModelAdapter(model),
+    model,
+  )
 
   return (
     <div className="flex flex-1 flex-col gap-6">
@@ -27,53 +53,174 @@ export default async function TestRunDetailPage({ params }: { params: Promise<{ 
         >
           <ArrowLeftIcon />
         </Button>
+
         <div>
           <h2 className="text-xl font-semibold tracking-tight">{run.id}</h2>
           <p className="text-sm text-muted-foreground">
-            {run.model} {run.version} &middot; {run.dataset} &middot; {formatDate(run.date)}
+            {run.model} {run.version} &middot; {run.dataset} &middot;{" "}
+            {formatDate(run.date)}
           </p>
         </div>
-        <PassFailBadge status={run.status} className="ml-auto" />
+
+        <PassFailBadge
+          status={qaResult.overallStatus}
+          className="ml-auto"
+        />
       </div>
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <MetricCard label="Quality Score" value={`${run.quality}%`} />
-        <MetricCard label="Latency" value={`${run.latencyMs} ms`} />
-        <MetricCard label="Duration" value={`${run.durationMin} min`} />
-        <MetricCard label="Dataset" value={run.dataset} />
+        <MetricCard
+          label="Quality Score"
+          value={`${qaResult.inference.qualityScore}%`}
+        />
+        <MetricCard
+          label="Latency"
+          value={`${qaResult.inference.latencyMs} ms`}
+        />
+        <MetricCard
+          label="Duration"
+          value={`${run.durationMin} min`}
+        />
+        <MetricCard
+          label="Dataset"
+          value={qaResult.dataset.name}
+        />
       </div>
 
       <Alert>
-        <AlertTitle>Run Notes</AlertTitle>
-        <AlertDescription>{run.notes}</AlertDescription>
+        <AlertTitle>QA Engine Result</AlertTitle>
+        <AlertDescription>
+          Deterministic prototype evaluation completed for {model.name}{" "}
+          {model.version}.
+        </AlertDescription>
       </Alert>
 
       <Card>
         <CardHeader>
-          <CardTitle>Evaluation Metrics</CardTitle>
-          <CardDescription>Detailed metrics captured for this run</CardDescription>
+          <CardTitle>QA Evaluation</CardTitle>
+          <CardDescription>
+            KPI measurements calculated by the QA engine
+          </CardDescription>
         </CardHeader>
+
         <CardContent>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {run.metrics.map((metric) => (
-              <div key={metric.name} className="rounded-md border border-border/70 bg-muted/20 p-3">
-                <p className="text-xs text-muted-foreground">{metric.name}</p>
-                <p className="mt-1 text-lg font-semibold tabular-nums">{metric.value}</p>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {qaResult.kpis.map((kpi) => (
+              <div
+                key={kpi.id}
+                className="rounded-md border border-border/70 bg-muted/20 p-3"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-xs text-muted-foreground">
+                    {kpi.name}
+                  </p>
+                  <PassFailBadge status={kpi.status} />
+                </div>
+
+                <p className="mt-2 text-lg font-semibold tabular-nums">
+                  {kpi.value} {kpi.unit}
+                </p>
+
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Target: {kpi.target} {kpi.unit}
+                </p>
+
+                <p className="text-xs text-muted-foreground">
+                  Threshold: {kpi.threshold} {kpi.unit}
+                </p>
               </div>
             ))}
           </div>
         </CardContent>
       </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Inference Summary</CardTitle>
+          <CardDescription>
+            Synthetic deterministic inference results
+          </CardDescription>
+        </CardHeader>
+
+        <CardContent>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <MetricCard
+              label="Samples"
+              value={String(qaResult.inference.sampleCount)}
+            />
+            <MetricCard
+              label="Successful"
+              value={String(qaResult.inference.successfulSamples)}
+            />
+            <MetricCard
+              label="Failed"
+              value={String(qaResult.inference.failedSamples)}
+            />
+            <MetricCard
+              label="Throughput"
+              value={`${qaResult.inference.throughputPerSec.toFixed(2)} / sec`}
+            />
+            <MetricCard
+              label="Memory"
+              value={`${qaResult.inference.memoryMb} MB`}
+            />
+            <MetricCard
+              label="Model Size"
+              value={`${model.modelSizeMb} MB`}
+            />
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Existing Run Information</CardTitle>
+          <CardDescription>
+            Information originally stored for this prototype run
+          </CardDescription>
+        </CardHeader>
+
+        <CardContent>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {run.metrics.map((metric) => (
+              <div
+                key={metric.name}
+                className="rounded-md border border-border/70 bg-muted/20 p-3"
+              >
+                <p className="text-xs text-muted-foreground">
+                  {metric.name}
+                </p>
+                <p className="mt-1 text-lg font-semibold tabular-nums">
+                  {metric.value}
+                </p>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+
+      <Alert>
+        <AlertTitle>Run Notes</AlertTitle>
+        <AlertDescription>{run.notes}</AlertDescription>
+      </Alert>
     </div>
   )
 }
 
-function MetricCard({ label, value }: { label: string; value: string }) {
+function MetricCard({
+  label,
+  value,
+}: {
+  label: string
+  value: string
+}) {
   return (
     <Card size="sm">
       <CardHeader>
         <CardDescription>{label}</CardDescription>
-        <CardTitle className="text-lg font-semibold tabular-nums">{value}</CardTitle>
+        <CardTitle className="text-lg font-semibold tabular-nums">
+          {value}
+        </CardTitle>
       </CardHeader>
     </Card>
   )
