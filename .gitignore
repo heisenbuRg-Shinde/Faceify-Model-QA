@@ -12,3 +12,9 @@ coverage/
 # Local model/data files
 models/
 data/private/
+
+# Local prototype QA data
+/data/
+
+# TypeScript build cache
+*.tsbuildinfo
