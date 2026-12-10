@@ -1,33 +1,36 @@
 import type { Metadata, Viewport } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google"
 
 import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
 import { TooltipProvider } from "@/components/ui/tooltip"
-import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar"
-import { AppSidebar } from "@/components/app-sidebar"
-import { SiteHeader } from "@/components/site-header"
-import { cn } from "@/lib/utils";
+import { TopNavbar } from "@/components/top-navbar"
+import { SiteFooter } from "@/components/site-footer"
+import { cn } from "@/lib/utils"
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'})
+const geist = Geist({ subsets: ["latin"], variable: "--font-sans" })
 
 const fontMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
 })
 
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-serif",
+})
+
 export const metadata: Metadata = {
   title: "Facefiy Model QA",
-  description: "Internal QA dashboard for tracking Facefiy AI model performance, KPIs, test runs, and optimization experiments.",
+  description:
+    "AI Model QA & Compression Evaluation platform for comparing baseline and compressed ONNX models.",
 }
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "oklch(0.985 0.002 247)" },
-    { media: "(prefers-color-scheme: dark)", color: "oklch(0.16 0.015 260)" },
-  ],
+  themeColor: "#ffffff",
 }
 
 export default function RootLayout({
@@ -38,21 +41,22 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", geist.variable)}
+      className={cn(
+        "antialiased",
+        fontMono.variable,
+        instrumentSerif.variable,
+        "font-sans",
+        geist.variable
+      )}
     >
-      <body>
-        <ThemeProvider>
-          <TooltipProvider delay={200}>
-            <SidebarProvider>
-              <AppSidebar />
-              <SidebarInset>
-                <SiteHeader />
-                <main className="flex flex-1 flex-col gap-6 p-4 md:gap-8 md:p-8">{children}</main>
-              </SidebarInset>
-            </SidebarProvider>
-          </TooltipProvider>
-        </ThemeProvider>
+      <body className="flex min-h-screen flex-col bg-gradient-to-b from-[#D5E1EC] via-[#E4EFF8] to-[#CFE3FF] text-[#0F172A]">
+        <TooltipProvider delay={200}>
+          <TopNavbar />
+          <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-4 py-6 sm:px-6">
+            {children}
+          </main>
+          <SiteFooter />
+        </TooltipProvider>
       </body>
     </html>
   )

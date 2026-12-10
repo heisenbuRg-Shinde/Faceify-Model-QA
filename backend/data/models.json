@@ -1,0 +1,96 @@
+[
+  {
+    "id": "06af4b58-e2a9-4941-9119-fa00f124ac84",
+    "name": "ResNet50 Test",
+    "version": "1.0.0",
+    "description": "Test model for registry verification",
+    "task": "image_classification",
+    "format": "onnx",
+    "file_name": "resnet50.onnx",
+    "file_size_bytes": 1024000,
+    "created_at": "2026-11-16T13:47:57.538913Z"
+  },
+  {
+    "id": "1f4f1e93-7e81-47d6-8f51-9fd899acbabb",
+    "name": "ResNet-18",
+    "version": "1.0.0",
+    "description": "Pretrained ResNet-18 image classification model",
+    "task": "image_classification",
+    "format": "onnx",
+    "file_name": "resnet18-v1-7.onnx",
+    "file_size_bytes": 46820737,
+    "created_at": "2026-11-16T14:04:25.169273Z"
+  },
+  {
+    "id": "3c5abe62-cb41-48de-a56f-b6e142b606bc",
+    "name": "ResNet-18",
+    "version": "1.0.0",
+    "description": "Pretrained ResNet-18 image classification model",
+    "task": "image_classification",
+    "format": "onnx",
+    "file_name": "resnet18-v1-7.onnx",
+    "file_size_bytes": 46820737,
+    "storage_key": "c7aac42d60f14a21b28404ef72d8f773.onnx",
+    "created_at": "2026-11-16T14:08:29.916871Z"
+  },
+  {
+    "id": "bff037e0-29ce-44bb-999f-9a5eabe7d191",
+    "name": "ResNet-18",
+    "version": "1.0.0",
+    "description": "Pretrained ResNet-18 image classification model",
+    "task": "image_classification",
+    "format": "onnx",
+    "file_name": "resnet18-v1-7.onnx",
+    "file_size_bytes": 46820737,
+    "storage_key": "d7c6bdfd34984ed5b51574e8b06d5de9.onnx",
+    "created_at": "2026-11-16T14:13:40.988740Z"
+  },
+  {
+    "id": "569b4b29-ca20-4f6e-a89a-ea80e0beac52",
+    "name": "ResNet-18",
+    "version": "1.0.0",
+    "description": "",
+    "task": "image_classification",
+    "format": "onnx",
+    "file_name": "resnet18-v1-7.onnx",
+    "file_size_bytes": 46820737,
+    "storage_key": "49ed8c70b3b84368b04ae9a7c0419e70.onnx",
+    "created_at": "2026-11-16T14:18:18.950265Z"
+  },
+  {
+    "id": "affbd0a4-3df4-4fc1-ac23-0a6e2297b221",
+    "name": "test model",
+    "version": "1.0.0",
+    "description": "",
+    "task": "image_classification",
+    "format": "onnx",
+    "file_name": "resnet18-v1-7.onnx",
+    "file_size_bytes": 46820737,
+    "storage_key": "75bb71de4c934b8dac3d5a926e8db232.onnx",
+    "created_at": "2026-12-07T12:26:52.807174Z"
+  },
+  {
+    "id": "f6e6eaa9-0e72-4020-a7bb-da6a8a9004ae",
+    "name": "test model",
+    "version": "1.0.0",
+    "description": "",
+    "task": "image_classification",
+    "format": "onnx",
+    "file_name": "resnet18-v1-7.onnx",
+    "file_size_bytes": 46820737,
+    "storage_key": "151988df52054ecca0675aa4f1f7cd01.onnx",
+    "created_at": "2026-12-07T12:35:18.031548Z"
+  },
+  {
+    "id": "c961b0ab-e016-40c3-a276-bcfdec0c4b34",
+    "name": "test model-int8",
+    "version": "1.0.0",
+    "description": "INT8 QDQ quantized from test model (f6e6eaa9-0e72-4020-a7bb-da6a8a9004ae)",
+    "task": "image_classification",
+    "format": "onnx",
+    "file_name": "151988df52054ecca0675aa4f1f7cd01_int8_394581e5.onnx",
+    "file_size_bytes": 11806113,
+    "storage_key": "151988df52054ecca0675aa4f1f7cd01_int8_394581e5.onnx",
+    "created_at": "2026-12-07T12:38:55.570954Z"
+  }
+]

@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useState } from "react"
@@ -41,13 +42,12 @@ export function NewTestRunDialog() {
 
     try {
       const { testRunId } = await runEvaluation(modelId, datasetId)
-
       router.push(`/test-runs/${testRunId}`)
     } catch (error) {
       setError(
         error instanceof Error
           ? error.message
-          : "Failed to run QA evaluation.",
+          : "Failed to run simulated evaluation.",
       )
       setIsRunning(false)
     }
@@ -55,27 +55,29 @@ export function NewTestRunDialog() {
 
   return (
     <Dialog>
-      <DialogTrigger
-        render={
-          <Button>
-            New Test Run
-          </Button>
-        }
-      />
+      <DialogTrigger render={<Button>New Test Run</Button>} />
 
       <DialogContent>
         <DialogHeader>
           <DialogTitle>New Test Run</DialogTitle>
           <DialogDescription>
-            Configure a prototype QA evaluation for a model version.
+            Configure a simulated QA evaluation using the prototype registry.
           </DialogDescription>
         </DialogHeader>
 
+        <div className="rounded-lg border border-warning/30 bg-warning/5 p-3">
+          <p className="text-sm font-medium text-warning">
+            Simulation mode
+          </p>
+          <p className="mt-1 text-xs text-muted-foreground">
+            This workflow currently uses mock inference data. No actual model
+            is loaded or evaluated.
+          </p>
+        </div>
+
         <div className="space-y-5">
           <div className="space-y-2">
-            <label className="text-sm font-medium">
-              Model
-            </label>
+            <label className="text-sm font-medium">Model</label>
 
             <Select
               value={modelId}
@@ -87,10 +89,7 @@ export function NewTestRunDialog() {
 
               <SelectContent>
                 {models.map((model) => (
-                  <SelectItem
-                    key={model.id}
-                    value={model.id}
-                  >
+                  <SelectItem key={model.id} value={model.id}>
                     {model.name} {model.version}
                   </SelectItem>
                 ))}
@@ -99,9 +98,7 @@ export function NewTestRunDialog() {
           </div>
 
           <div className="space-y-2">
-            <label className="text-sm font-medium">
-              Dataset
-            </label>
+            <label className="text-sm font-medium">Dataset</label>
 
             <Select
               value={datasetId}
@@ -113,12 +110,8 @@ export function NewTestRunDialog() {
 
               <SelectContent>
                 {datasets.map((dataset) => (
-                  <SelectItem
-                    key={dataset.id}
-                    value={dataset.id}
-                  >
-                    {dataset.name} ·{" "}
-                    {dataset.sampleCount?.toLocaleString()} samples
+                  <SelectItem key={dataset.id} value={dataset.id}>
+                    {dataset.name} · {dataset.sampleCount?.toLocaleString()} samples
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -126,10 +119,7 @@ export function NewTestRunDialog() {
           </div>
 
           {error ? (
-            <p
-              className="text-sm text-destructive"
-              role="alert"
-            >
+            <p className="text-sm text-destructive" role="alert">
               {error}
             </p>
           ) : null}
@@ -140,9 +130,7 @@ export function NewTestRunDialog() {
             disabled={!modelId || !datasetId || isRunning}
             onClick={handleRun}
           >
-            {isRunning
-              ? "Running QA Evaluation..."
-              : "Run QA Evaluation"}
+            {isRunning ? "Running simulation..." : "Run Simulation"}
           </Button>
         </DialogFooter>
       </DialogContent>
