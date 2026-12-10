@@ -153,50 +153,6 @@ export default function DashboardPage() {
             </Button>
           </CardContent>
         </Card>
-
-        <Card className="lg:col-span-2">
-          <CardHeader>
-            <CardTitle>Quick actions</CardTitle>
-            <CardDescription>
-              Navigate to the main platform workflows.
-            </CardDescription>
-          </CardHeader>
-
-          <CardContent className="flex flex-col gap-2">
-            <Button
-              variant="outline"
-              className="h-11 justify-start gap-3"
-              nativeButton={false}
-              render={<Link href="/models" />}
-            >
-              <UploadIcon className="size-4 text-muted-foreground" />
-              Model registry
-              <ArrowRightIcon className="ml-auto size-4 text-muted-foreground" />
-            </Button>
-
-            <Button
-              variant="outline"
-              className="h-11 justify-start gap-3"
-              nativeButton={false}
-              render={<Link href="/test-runs" />}
-            >
-              <PlayIcon className="size-4 text-muted-foreground" />
-              Test runs
-              <ArrowRightIcon className="ml-auto size-4 text-muted-foreground" />
-            </Button>
-
-            <Button
-              variant="outline"
-              className="h-11 justify-start gap-3"
-              nativeButton={false}
-              render={<Link href="/experiments" />}
-            >
-              <FlaskConicalIcon className="size-4 text-muted-foreground" />
-              Experiments
-              <ArrowRightIcon className="ml-auto size-4 text-muted-foreground" />
-            </Button>
-          </CardContent>
-        </Card>
       </section>
 
       <Card>
