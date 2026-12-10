@@ -24,7 +24,7 @@ const instrumentSerif = Instrument_Serif({
 export const metadata: Metadata = {
   title: "Facefiy Model QA",
   description:
-    "AI Model QA & Compression Evaluation platform for comparing baseline and compressed ONNX models.",
+    "AI Model QA & Compression Evaluation platform for comparing baseline and compressed models.",
 }
 
 export const viewport: Viewport = {

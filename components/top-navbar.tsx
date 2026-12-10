@@ -1,5 +1,6 @@
 "use client"
 
+import NextImage from "next/image";
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { ArrowRightIcon, ScanFaceIcon } from "lucide-react"
@@ -22,11 +23,11 @@ export function TopNavbar() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         {/* Brand */}
         <Link href="/" className="flex items-center gap-2.5">
-          <div className="flex size-8 items-center justify-center rounded-full bg-[#E6F4F1] text-[#1A6B8A]">
-            <ScanFaceIcon className="size-4" strokeWidth={1.75} />
+          <div className="relative size-8 shrink-0">
+          <NextImage src="/logo.png" alt="Faceify Logo" fill className="object-contain"/>
           </div>
           <span className="text-[17px] font-semibold tracking-tight text-[#0F172A]">
-            facify
+            Faceify Model QA
           </span>
         </Link>
 
